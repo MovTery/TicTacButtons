@@ -1,0 +1,11 @@
+{
+  "button_selected": {
+    "sounds": [
+      {
+        "name": "minecraft:note/hat",
+        "volume": 0.2,
+        "pitch": 1.8
+      }
+    ]
+  }
+}
