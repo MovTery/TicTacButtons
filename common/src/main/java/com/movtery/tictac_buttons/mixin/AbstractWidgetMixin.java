@@ -5,6 +5,7 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.sounds.SoundEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -12,7 +13,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import static com.movtery.tictac_buttons.CommonClass.BUTTON_SELECTED;
+import static com.movtery.tictac_buttons.CommonClass.*;
 
 @Mixin(AbstractWidget.class)
 public abstract class AbstractWidgetMixin implements GuiEventListener, Renderable {
@@ -47,18 +48,19 @@ public abstract class AbstractWidgetMixin implements GuiEventListener, Renderabl
     @Unique
     private void ticTacButtons$playSound() {
         Object obj = this;
-        if (
-                obj instanceof Checkbox
-        ) return;
+        if (obj instanceof Checkbox) return;
 
-        if (
-                obj instanceof AbstractButton ||
-                obj instanceof AbstractSliderButton ||
-                obj instanceof TabButton
-        ) {
-            Minecraft.getInstance()
-                    .getSoundManager()
-                    .play(SimpleSoundInstance.forUI(BUTTON_SELECTED, 1.0f));
-        }
+        SoundEvent event;
+        if (obj instanceof AbstractSliderButton) {
+            event = SLIDER_EVENT;
+        } else if (obj instanceof TabButton) {
+            event = TAB_BUTTON_EVENT;
+        } else if (obj instanceof AbstractButton) {
+            event = BUTTON_EVENT;
+        } else return;
+
+        Minecraft.getInstance()
+                .getSoundManager()
+                .play(SimpleSoundInstance.forUI(event, 1.0f));
     }
 }

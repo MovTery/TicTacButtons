@@ -1,10 +1,38 @@
 {
-  "button_selected": {
+  "default": {
+    "replace": true,
     "sounds": [
       {
         "name": "minecraft:note/hat",
         "volume": 0.2,
         "pitch": 1.8
+      }
+    ]
+  },
+  "button": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "tictac_buttons:default",
+        "type": "event"
+      }
+    ]
+  },
+  "tab_button": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "tictac_buttons:default",
+        "type": "event"
+      }
+    ]
+  },
+  "slider": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "tictac_buttons:default",
+        "type": "event"
       }
     ]
   }
