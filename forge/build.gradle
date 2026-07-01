@@ -45,8 +45,17 @@ legacyForge {
 
 sourceSets.main.resources.srcDir 'src/generated/resources'
 
+repositories {
+    maven {
+        name = "Modrinth"
+        url = "https://api.modrinth.com/maven"
+    }
+}
+
 dependencies {
     compileOnly project(":common")
+    // compile only Embeddium
+    modImplementation "maven.modrinth:sk9rgfiA:UTbfe5d1"
     annotationProcessor("org.spongepowered:mixin:0.8.5-SNAPSHOT:processor")
 }
 

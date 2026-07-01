@@ -35,5 +35,32 @@
         "type": "event"
       }
     ]
+  },
+  "sodium.control": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "tictac_buttons:default",
+        "type": "event"
+      }
+    ]
+  },
+  "sodium.button": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "tictac_buttons:sodium.control",
+        "type": "event"
+      }
+    ]
+  },
+  "sodium.button.selected": {
+    "replace": true,
+    "sounds": [
+      {
+        "name": "tictac_buttons:sodium.button",
+        "type": "event"
+      }
+    ]
   }
 }

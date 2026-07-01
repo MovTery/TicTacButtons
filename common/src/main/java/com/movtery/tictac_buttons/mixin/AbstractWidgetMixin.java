@@ -1,10 +1,9 @@
 package com.movtery.tictac_buttons.mixin;
 
-import net.minecraft.client.Minecraft;
+import com.movtery.tictac_buttons.CommonClass;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.events.GuiEventListener;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.sounds.SoundEvent;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -12,6 +11,8 @@ import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import javax.annotation.Nullable;
 
 import static com.movtery.tictac_buttons.CommonClass.*;
 
@@ -29,26 +30,21 @@ public abstract class AbstractWidgetMixin implements GuiEventListener, Renderabl
 
     @Inject(method = "render", at = @At("RETURN"))
     private void onRender(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick, CallbackInfo ci) {
-        if (this.visible) {
-            ticTacButtons$handleState(
-                    this.active && this.isHoveredOrFocused()
-            );
-        }
+        SoundEvent soundEvent = ticTacButtons$getSound();
+        if (soundEvent == null) return;
+
+        CommonClass.handleButtons(
+                this.visible && this.active && this.isHoveredOrFocused(),
+                ticTacButtons$isHandled,
+                soundEvent,
+                (value) -> ticTacButtons$isHandled = value
+        );
     }
 
     @Unique
-    private void ticTacButtons$handleState(boolean value) {
-        if (value && !ticTacButtons$isHandled) {
-            ticTacButtons$playSound();
-        }
-
-        ticTacButtons$isHandled = value;
-    }
-
-    @Unique
-    private void ticTacButtons$playSound() {
+    private @Nullable SoundEvent ticTacButtons$getSound() {
         Object obj = this;
-        if (obj instanceof Checkbox) return;
+        if (obj instanceof Checkbox) return null;
 
         SoundEvent event;
         if (obj instanceof AbstractSliderButton) {
@@ -57,10 +53,8 @@ public abstract class AbstractWidgetMixin implements GuiEventListener, Renderabl
             event = TAB_BUTTON_EVENT;
         } else if (obj instanceof AbstractButton) {
             event = BUTTON_EVENT;
-        } else return;
+        } else return null;
 
-        Minecraft.getInstance()
-                .getSoundManager()
-                .play(SimpleSoundInstance.forUI(event, 1.0f));
+        return event;
     }
 }
